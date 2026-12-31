@@ -41,11 +41,11 @@ The Flow validates inputs and enforces deterministic rules. The Crew performs th
 
 Set `MODEL` explicitly. Every agent receives the same configured CrewAI `LLM` instance with a request timeout.
 
-Choose one provider/model and add its key locally:
+**Selected for maximum quality:** `openai/gpt-6.3-astra` with `OPENAI_API_KEY`. OpenAI identifies GPT-6.3 Astra as its flagship model for the hardest reasoning and coding work. It is the quality-first choice for this first version; expect higher API cost than efficient models.
 
-- Recommended starting point: `gemini/gemini-3.8-flash` with `GEMINI_API_KEY`.
-- Alternative: `openai/gpt-6-luna` with `OPENAI_API_KEY`.
-- Alternative: `anthropic/claude-haiku-5-5` with `ANTHROPIC_API_KEY`.
+Lower-cost alternatives, if we later optimize cost after evaluations:
+- `google/gemini-3.8-flash` with `GEMINI_API_KEY` — strong agentic workhorse with multimodal tools.
+- `anthropic/claude-haiku-5-5` with `ANTHROPIC_API_KEY` — fast, economical subagent for bounded tasks.
 
 Model IDs and pricing can change; verify provider availability and current pricing before use. CrewAI platform access does not make model inference free. Never put keys in chat or commit `.env`.
 

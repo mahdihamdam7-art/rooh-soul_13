@@ -118,6 +118,7 @@ def build_episode_crew(inputs: dict[str, Any]) -> Crew:
     )
 
     research_task = Task(
+        name="research_task",
         description=(
             "برای موضوع «{topic}» یک پرونده پژوهشی بساز. زاویه محوری: {creative_angle}. "
             "مخاطب: {audience}. مواد منبع ارائه‌شده: {source_material}. "
@@ -132,6 +133,7 @@ def build_episode_crew(inputs: dict[str, Any]) -> Crew:
         agent=researcher,
     )
     writing_task = Task(
+        name="writing_task",
         description=(
             "بر اساس پرونده پژوهشی، متن کامل قسمت را برای مدت هدف {duration_minutes} دقیقه "
             "بنویس. موضوع: {topic}. مخاطب: {audience}. متن باید شروع گیرنده، بدنه "
@@ -143,6 +145,7 @@ def build_episode_crew(inputs: dict[str, Any]) -> Crew:
         context=[research_task],
     )
     critique_task = Task(
+        name="critique_task",
         description=(
             "پیش‌نویس را سخت‌گیرانه بررسی کن. خطاهای factual، تعمیم‌های بی‌پشتوانه، "
             "تناقض‌ها، ابهام‌های مفهومی، تکرارها و بخش‌های کم‌کشش را مشخص کن. "
@@ -153,6 +156,7 @@ def build_episode_crew(inputs: dict[str, Any]) -> Crew:
         context=[research_task, writing_task],
     )
     editing_task = Task(
+        name="editing_task",
         description=(
             "نسخه نهایی را با اعمال نقدها بنویس. فارسی روان و شنیداری باشد؛ "
             "لحن ادبی و فلسفی حفظ شود اما دقت علمی قربانی زیبایی نشود. "

@@ -43,9 +43,9 @@ Set `MODEL` explicitly. Every agent receives the same configured CrewAI `LLM` in
 
 Choose one provider/model and add its key locally:
 
-- Recommended starting point: `gemini/gemini-2.5-flash` with `GEMINI_API_KEY`.
-- Alternative: `openai/gpt-4.1-mini` with `OPENAI_API_KEY`.
-- Alternative: `anthropic/claude-haiku-4-5` with `ANTHROPIC_API_KEY`.
+- Recommended starting point: `gemini/gemini-3.8-flash` with `GEMINI_API_KEY`.
+- Alternative: `openai/gpt-6-luna` with `OPENAI_API_KEY`.
+- Alternative: `anthropic/claude-haiku-5-5` with `ANTHROPIC_API_KEY`.
 
 Model IDs and pricing can change; verify provider availability and current pricing before use. CrewAI platform access does not make model inference free. Never put keys in chat or commit `.env`.
 

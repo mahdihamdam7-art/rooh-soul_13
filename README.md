@@ -41,13 +41,9 @@ The Flow validates inputs and enforces deterministic rules. The Crew performs th
 
 Set `MODEL` explicitly. Every agent receives the same configured CrewAI `LLM` instance with a request timeout.
 
-**Selected for maximum quality:** `openai/gpt-6.3-astra` with `OPENAI_API_KEY`. OpenAI identifies GPT-6.3 Astra as its flagship model for the hardest reasoning and coding work. It is the quality-first choice for this first version; expect higher API cost than efficient models.
+**Zero-cost starting configuration:** `openrouter/openrouter/free` with `OPENROUTER_API_KEY`. OpenRouter's free router selects an available free model dynamically. This avoids paid inference, but does not guarantee one fixed model or the quality of a top paid model. Free-model capacity and daily limits apply.
 
-Lower-cost alternatives, if we later optimize cost after evaluations:
-- `gemini/gemini-3.8-flash` with `GEMINI_API_KEY` — strong agentic workhorse with multimodal tools.
-- `anthropic/claude-haiku-5-5` with `ANTHROPIC_API_KEY` — fast, economical subagent for bounded tasks.
-
-Model IDs and pricing can change; verify provider availability and current pricing before use. CrewAI platform access does not make model inference free. Never put keys in chat or commit `.env`.
+For stronger quality later, we can pin a specific free model after evaluating the currently available catalog, or switch to a paid model only with your approval. Never put keys in chat or commit `.env`.
 
 ## Integrations
 
@@ -84,6 +80,10 @@ Evaluation criteria are in `eval.jsonc`. After every behavior change:
 2. Run `crewai eval`.
 3. Inspect the trace to verify agent handoffs and any tool use.
 4. Apply the evaluation brief's fixes and repeat; never loosen criteria merely to pass.
+
+## Free-tier boundaries
+
+CrewAI currently advertises a Basic Free plan with 50 workflow executions per month. OpenRouter Free currently advertises access to free models and 50 API requests per day; availability, per-model capacity, and limits can change. These are separate services and quotas. No paid model inference or paid CrewAI plan is required for the initial test path, but free service limits are not unlimited.
 
 ## AMP login and deployment
 

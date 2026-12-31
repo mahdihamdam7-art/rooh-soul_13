@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Persian podcast production flow for Heirat Rooh"
 requires-python = ">=3.10,<3.14"
 dependencies = [
-  "crewai>=1.15.56,<2.0.0",
+  "crewai[litellm]>=1.15.56,<2.0.0",
   "python-dotenv>=1.0.1",
 ]
 

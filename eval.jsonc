@@ -1,0 +1,16 @@
+{
+  // The goal gate must remain strict; do not weaken criteria to obtain a pass.
+  "criteria": [
+    "The result is a complete Persian podcast script suitable for a human host to record.",
+    "The only narrator is the human host; the system never presents an AI as the speaker.",
+    "The result has a clear opening, coherent body, meaningful ending, and usable spoken transitions.",
+    "Scientific, historical, and statistical claims are not presented as verified unless supported by supplied source material.",
+    "No fabricated citations, URLs, DOIs, quotations, statistics, or named studies appear.",
+    "The result distinguishes evidence from hypothesis, uncertainty, and philosophical interpretation.",
+    "The flow returns the final script and does not publish or write to external systems."
+  ],
+  "assertions": [
+    { "type": "contains", "value": "گوینده" },
+    { "type": "contains", "value": "یادداشت راستی‌آزمایی پیش از ضبط" }
+  ]
+}

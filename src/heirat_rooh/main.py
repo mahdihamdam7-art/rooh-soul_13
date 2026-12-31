@@ -65,6 +65,16 @@ def build_llm() -> LLM:
             "MODEL is not set. Copy .env.example to .env, choose a provider/model, "
             "and add its API key before running the flow."
         )
+    if model.startswith("openrouter/"):
+        api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError("OPENROUTER_API_KEY is missing. Create a free OpenRouter API key and add it to .env.")
+        return LLM(
+            model=model,
+            base_url="https://openrouter.ai/api/v1",
+            api_key=api_key,
+            timeout=90,
+        )
     return LLM(model=model, timeout=90)
 
 

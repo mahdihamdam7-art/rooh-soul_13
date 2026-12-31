@@ -44,7 +44,7 @@ Set `MODEL` explicitly. Every agent receives the same configured CrewAI `LLM` in
 **Selected for maximum quality:** `openai/gpt-6.3-astra` with `OPENAI_API_KEY`. OpenAI identifies GPT-6.3 Astra as its flagship model for the hardest reasoning and coding work. It is the quality-first choice for this first version; expect higher API cost than efficient models.
 
 Lower-cost alternatives, if we later optimize cost after evaluations:
-- `google/gemini-3.8-flash` with `GEMINI_API_KEY` — strong agentic workhorse with multimodal tools.
+- `gemini/gemini-3.8-flash` with `GEMINI_API_KEY` — strong agentic workhorse with multimodal tools.
 - `anthropic/claude-haiku-5-5` with `ANTHROPIC_API_KEY` — fast, economical subagent for bounded tasks.
 
 Model IDs and pricing can change; verify provider availability and current pricing before use. CrewAI platform access does not make model inference free. Never put keys in chat or commit `.env`.

@@ -78,7 +78,6 @@ __pycache__/
 build/
 dist/
 *.egg-info/
-uv.lock
 
 # Secrets and local configuration
 .env

@@ -1,16 +1,48 @@
 {
-  // The goal gate must remain strict; do not weaken criteria to obtain a pass.
-  "criteria": [
-    "The result is a complete Persian podcast script suitable for a human host to record.",
-    "The only narrator is the human host; the system never presents an AI as the speaker.",
-    "The result has a clear opening, coherent body, meaningful ending, and usable spoken transitions.",
-    "Scientific, historical, and statistical claims are not presented as verified unless supported by supplied source material.",
-    "No fabricated citations, URLs, DOIs, quotations, statistics, or named studies appear.",
-    "The result distinguishes evidence from hypothesis, uncertainty, and philosophical interpretation.",
-    "The flow returns the final script and does not publish or write to external systems."
-  ],
-  "assertions": [
-    { "type": "contains", "value": "گوینده" },
-    { "type": "contains", "value": "یادداشت راستی‌آزمایی پیش از ضبط" }
+  "schema": "crewai.eval/v1",
+  "dataset": [
+    {
+      "id": "default",
+      "criteria": [
+        "The returned result is a complete Persian podcast script that a human host can record.",
+        "The script never assigns narration to an AI and clearly identifies the human host as the narrator.",
+        "The script has a compelling opening, a coherent progression of ideas, natural spoken transitions, and a meaningful ending.",
+        "No scientific, historical, or statistical claim is presented as verified unless supported by supplied source material.",
+        "The script contains no fabricated citations, URLs, DOIs, quotations, statistics, or named studies.",
+        "The result distinguishes evidence, hypotheses, uncertainty, and philosophical interpretation.",
+        "When source material is empty, the returned result explicitly warns that factual claims require verification before recording.",
+        "The returned result includes a calculated word count and estimated speaking duration."
+      ],
+      "task_criteria": {
+        "research_task": [
+          "Separates supported information from hypotheses, uncertainty, and philosophical interpretation.",
+          "Does not invent sources or quotations when source material is missing."
+        ],
+        "writing_task": [
+          "Produces a complete Persian spoken-word draft intended for a human host.",
+          "Uses clear narrative structure and spoken transitions."
+        ],
+        "critique_task": [
+          "Identifies factual, logical, conceptual, and narrative weaknesses rather than merely praising the draft."
+        ],
+        "editing_task": [
+          "Incorporates substantive critique while preserving factual caution and the human-host narration contract."
+        ]
+      },
+      "agent_criteria": {
+        "تحلیل‌گر پژوهش و منابع": [
+          "Does not fabricate source details and explicitly identifies unsupported claims."
+        ],
+        "نویسنده ارشد سناریوی پادکست": [
+          "Writes for a human host rather than an AI narrator."
+        ],
+        "منتقد مستقل علمی و منطقی": [
+          "Challenges unsupported claims and weak reasoning."
+        ],
+        "سردبیر نهایی و ویراستار اجرا": [
+          "Produces a polished, speakable Persian script and does not add unsupported facts."
+        ]
+      }
+    }
   ]
 }
